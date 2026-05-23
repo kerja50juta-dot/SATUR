@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>SATUR – Sayuran Nusantara</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gd:#0E3D22;--gm:#166534;--gl:#22C55E;--gp:#DCFCE7;--gs:#F0FDF4;--cream:#FAFAF7;--w:#fff;--g50:#F9FAFB;--g100:#F3F4F6;--g200:#E5E7EB;--g400:#9CA3AF;--g600:#4B5563;--g900:#111827;--orange:#F97316;--gold:#D97706;--gold-light:#FEF3C7;--blue:#1D4ED8;--blue-light:#DBEAFE;--font:'Plus Jakarta Sans',sans-serif;--display:'DM Serif Display',serif;--r8:8px;--r12:12px;--r16:16px;--r20:20px;--r50:50px;--s1:0 1px 3px rgba(0,0,0,.08);--s2:0 4px 16px rgba(0,0,0,.1);--s3:0 8px 32px rgba(0,0,0,.14)}
+body{font-family:var(--font);background:var(--cream);color:var(--g900);max-width:430px;margin:0 auto;min-height:100vh;overflow-x:hidden}
+.btn-green{background:var(--gd);color:#fff;border:none;padding:12px 20px;border-radius:var(--r50);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:5px;transition:all .2s}
+.btn-gray{background:var(--g100);color:var(--g600);border:none;padding:12px 16px;border-radius:var(--r50);font-size:13px;cursor:pointer;font-family:var(--font)}
+.btn-gold{background:var(--gold);color:#fff;border:none;padding:12px 20px;border-radius:var(--r50);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:5px}
+.input-field{width:100%;background:var(--g50);border:1.5px solid var(--g200);border-radius:var(--r12);padding:10px 12px;font-size:13px;font-family:var(--font);outline:none;transition:border-color .2s;color:var(--g900)}
+.input-field:focus{border-color:var(--gl)}
+.fl{font-size:11px;font-weight:600;color:var(--g600);margin-bottom:3px;display:block}
+.sheet-handle{width:36px;height:4px;background:var(--g200);border-radius:2px;margin:0 auto 16px}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 18px;border-radius:var(--r50);font-size:12px;font-weight:500;z-index:9999;display:none;align-items:center;gap:7px;white-space:nowrap;box-shadow:var(--s3)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:800;padding:0}
+.modal-overlay.hidden{display:none}
+.modal-sheet{background:var(--w);border-radius:24px 24px 0 0;width:100%;max-width:430px;padding:20px;max-height:85vh;overflow-y:auto;animation:su .25s cubic-bezier(.32,1,.5,1)}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.status-bar{background:var(--gd);padding:10px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.status-time{color:#fff;font-size:13px;font-weight:600}
+.status-icons{display:flex;gap:4px;align-items:center;color:#fff;font-size:12px}
+.top-nav{background:var(--gd);padding:14px 20px 18px;position:sticky;top:0;z-index:100}
+.nav-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.nav-logo{font-family:var(--display);font-size:22px;color:#fff;letter-spacing:2px;cursor:pointer}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.nav-icon-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;color:#fff;position:relative}
+.cart-dot{position:absolute;top:4px;right:4px;width:8px;height:8px;background:var(--orange);border-radius:50%;display:none}
+.search-bar{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:var(--r50);padding:10px 16px}
+.search-bar i{color:rgba(255,255,255,.7);font-size:15px}
+.search-bar input{background:none;border:none;outline:none;color:#fff;font-size:14px;font-family:var(--font);flex:1}
+.search-bar input::placeholder{color:rgba(255,255,255,.5)}
+.page-tabs{display:flex;background:var(--w);border-bottom:1px solid var(--g200);overflow-x:auto;scrollbar-width:none;position:sticky;top:90px;z-index:90}
+.page-tabs::-webkit-scrollbar{display:none}
+.ptab{padding:11px 16px;font-size:12px;font-weight:600;color:var(--g400);white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;flex-shrink:0}
+.ptab.active{color:var(--gm);border-bottom-color:var(--gm)}
+.page{display:none}
+.page.active{display:block}
+.hero-wrap{padding:14px 16px 0}
+.hero-card{border-radius:var(--r20);overflow:hidden}
+.hero-inner{padding:20px;min-height:130px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.hbc{position:absolute;border-radius:50%;opacity:.08}
+.hbc1{width:180px;height:180px;background:#fff;top:-60px;right:-40px}
+.hbc2{width:100px;height:100px;background:var(--gl);bottom:-30px;right:60px}
+.hero-text{flex:1;z-index:2}
+.hero-eye{font-size:10px;color:rgba(255,255,255,.65);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.hero-h{font-family:var(--display);font-size:26px;color:#fff;line-height:1.15;margin-bottom:8px}
+.hero-h span{color:#86EFAC}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.75);line-height:1.5;margin-bottom:14px}
+.hero-cta{background:var(--gl);color:#fff;border:none;padding:9px 18px;border-radius:var(--r50);font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(34,197,94,.4)}
+.hero-emoji{font-size:56px;z-index:2}
+.b2b-banner{margin:12px 16px 0;background:linear-gradient(135deg,#1C1C1E,#2D2D30);border-radius:var(--r16);overflow:hidden;cursor:pointer;box-shadow:var(--s2)}
+.b2b-inner{padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.b2b-badge{display:inline-block;background:var(--gold);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:var(--r50);margin-bottom:6px}
+.b2b-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:3px}
+.b2b-sub{font-size:11px;color:rgba(255,255,255,.6);line-height:1.4}
+.sec-pad{padding:18px 16px 0}
+.sec-label{font-size:11px;color:var(--g400);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+.del-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.del-pill{background:var(--w);border:1.5px solid var(--g200);border-radius:var(--r16);padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.del-pill.active{border-color:var(--gl);background:var(--gs)}
+.dpi{width:36px;height:36px;border-radius:10px;background:var(--g100);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:18px}
+.del-pill.active .dpi{background:var(--gm)}
+.dpn{font-size:11px;font-weight:600;margin-bottom:2px}
+.dpc{font-size:10px;color:var(--gm);font-weight:500}
+.dpchk{position:absolute;top:6px;right:6px;width:14px;height:14px;border-radius:50%;background:var(--gl);display:none;align-items:center;justify-content:center}
+.del-pill.active .dpchk{display:flex}
+.quick-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.qi{text-align:center;cursor:pointer}
+.qi-icon{width:50px;height:50px;border-radius:var(--r12);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 5px;box-shadow:var(--s1)}
+.qi-lbl{font-size:10px;font-weight:500;color:var(--g600)}
+.promo-scroll{display:flex;gap:10px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.promo-scroll::-webkit-scrollbar{display:none}
+.promo-card{min-width:190px;border-radius:var(--r16);overflow:hidden;flex-shrink:0;cursor:pointer;box-shadow:var(--s1)}
+.pc-img{height:88px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pc-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.3);border-radius:20px;padding:2px 8px;font-size:9px;color:#fff;font-weight:700}
+.pc-body{background:var(--w);padding:9px 12px}
+.pc-title{font-size:12px;font-weight:700;margin-bottom:2px}
+.pc-sub{font-size:10px;color:var(--g400)}
+.sec-header{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 12px}
+.sec-title{font-size:16px;font-weight:700}
+.sec-link{font-size:12px;color:var(--gm);font-weight:600;cursor:pointer}
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 16px}
+.prod-card{background:var(--w);border-radius:var(--r16);overflow:hidden;box-shadow:var(--s1)}
+.prod-card.in-cart{box-shadow:0 0 0 2px var(--gl),var(--s1)}
+.prod-thumb{height:95px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+.ptg{background:linear-gradient(135deg,#F0FDF4,#DCFCE7)}
+.pto{background:linear-gradient(135deg,#FFF7ED,#FEF3C7)}
+.stk-pill{position:absolute;top:7px;right:7px;font-size:9px;padding:2px 6px;border-radius:20px;font-weight:600}
+.sp-ok{background:#DCFCE7;color:#166534}.sp-low{background:#FEF3C7;color:#92400E}.sp-mt{background:#FEE2E2;color:#991B1B}
+.prod-body{padding:10px 11px}
+.prod-name{font-size:13px;font-weight:700;margin-bottom:1px}
+.prod-weight{font-size:10px;color:var(--g400);margin-bottom:6px}
+.prod-bottom{display:flex;align-items:center;justify-content:space-between}
+.prod-price{font-size:13px;font-weight:700;color:var(--gm)}
+.qty-row{display:flex;align-items:center;background:var(--g100);border-radius:var(--r50);overflow:hidden}
+.qb{width:28px;height:28px;border:none;background:transparent;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:500}
+.qb.plus-act{background:var(--gl);color:#fff;border-radius:var(--r50)}
+.qb:disabled{opacity:.3;cursor:not-allowed}
+.qn{font-size:13px;font-weight:700;min-width:22px;text-align:center}
+.b2b-hero{background:linear-gradient(135deg,#1C1C1E,#2D2D30,#1C1C1E);padding:24px 20px;position:relative;overflow:hidden}
+.b2b-hero-deco{position:absolute;border-radius:50%;opacity:.05}
+.b2b-hero-d1{width:200px;height:200px;background:var(--gold);top:-60px;right:-60px}
+.b2b-hero-d2{width:100px;height:100px;background:#fff;bottom:-20px;left:20px}
+.b2b-hero-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(217,119,6,.2);border:1px solid rgba(217,119,6,.4);color:var(--gold);font-size:10px;font-weight:700;padding:4px 10px;border-radius:var(--r50);margin-bottom:10px}
+.b2b-hero-title{font-family:var(--display);font-size:28px;color:#fff;margin-bottom:8px;line-height:1.2}
+.b2b-hero-title span{color:var(--gold)}
+.b2b-hero-sub{font-size:13px;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:16px}
+.b2b-hero-btns{display:flex;gap:8px;flex-wrap:wrap}
+.b2b-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 0}
+.stat-card{background:var(--w);border-radius:var(--r12);padding:12px;text-align:center;box-shadow:var(--s1)}
+.stat-num{font-size:18px;font-weight:800;color:var(--gm)}
+.stat-lbl{font-size:10px;color:var(--g400);margin-top:2px}
+.segment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 16px}
+.seg-card{border-radius:var(--r16);overflow:hidden;cursor:pointer;box-shadow:var(--s1);border:2px solid transparent}
+.seg-card.active{border-color:var(--gold)}
+.seg-head{height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.seg-emoji{font-size:32px}
+.seg-badge{font-size:9px;padding:2px 7px;border-radius:20px;font-weight:700;background:rgba(255,255,255,.2);color:#fff}
+.seg-body{background:var(--w);padding:10px 12px}
+.seg-name{font-size:13px;font-weight:700;margin-bottom:2px}
+.seg-desc{font-size:10px;color:var(--g400);line-height:1.4}
+.seg-disc{font-size:11px;color:var(--gold);font-weight:700;margin-top:4px}
+.b2b-prod-grid{display:grid;grid-template-columns:1fr;gap:10px;padding:0 16px}
+.b2b-prod-card{background:var(--w);border-radius:var(--r16);padding:14px;display:flex;align-items:center;gap:12px;box-shadow:var(--s1)}
+.b2b-prod-card.in-cart{box-shadow:0 0 0 2px var(--gold),var(--s1)}
+.bpc-emoji{font-size:38px;flex-shrink:0;width:60px;height:60px;background:var(--g50);border-radius:var(--r12);display:flex;align-items:center;justify-content:center}
+.bpc-info{flex:1;min-width:0}
+.bpc-name{font-size:14px;font-weight:700;margin-bottom:2px}
+.bpc-weight{font-size:11px;color:var(--g400);margin-bottom:4px}
+.bpc-prices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bpc-price-retail{font-size:11px;color:var(--g400);text-decoration:line-through}
+.bpc-price-b2b{font-size:14px;font-weight:700;color:var(--gold)}
+.bpc-discount{font-size:10px;background:var(--gold-light);color:var(--gold);padding:2px 7px;border-radius:20px;font-weight:700}
+.bpc-qty{display:flex;align-items:center;background:var(--g100);border-radius:var(--r50);overflow:hidden;margin-top:8px;width:fit-content}
+.bqb{width:30px;height:30px;border:none;background:transparent;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:500}
+.bqb.bplus{background:var(--gold);color:#fff;border-radius:var(--r50)}
+.bqb:disabled{opacity:.3;cursor:not-allowed}
+.bqn{font-size:13px;font-weight:700;min-width:28px;text-align:center}
+.b2b-min-note{font-size:10px;color:var(--g400);margin-top:3px}
+.benefits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 16px}
+.benefit-card{background:var(--w);border-radius:var(--r16);padding:14px;box-shadow:var(--s1)}
+.ben-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.benefit-card h4{font-size:13px;font-weight:700;margin-bottom:3px}
+.benefit-card p{font-size:11px;color:var(--g400);line-height:1.5}
+.form-card{margin:0 16px 16px;background:var(--w);border-radius:var(--r20);padding:18px;box-shadow:var(--s1)}
+.b2b-form-card{margin:0 16px;background:var(--w);border-radius:var(--r20);padding:18px;box-shadow:var(--s1)}
+.cart-summary{background:var(--gs);border:1px solid #BBF7D0;border-radius:var(--r12);padding:12px;margin-bottom:14px}
+.b2b-cart-summary{background:var(--gold-light);border:1px solid #FDE68A;border-radius:var(--r12);padding:12px;margin-bottom:14px}
+.cs-row,.b2b-cs-row{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px dashed #BBF7D0}
+.b2b-cs-row{border-bottom-color:#FDE68A}
+.cs-row:last-child,.b2b-cs-row:last-child{border-bottom:none}
+.cs-ship{display:flex;justify-content:space-between;font-size:11px;color:var(--g400);padding:3px 0}
+.cs-total{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding-top:6px;margin-top:4px;color:var(--gm)}
+.b2b-cs-total{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding-top:6px;margin-top:4px;color:var(--gold)}
+.cs-empty{font-size:12px;color:var(--g400);text-align:center;padding:6px 0}
+.input-group{margin-bottom:11px}
+.input-label{font-size:11px;font-weight:700;color:var(--g600);margin-bottom:4px;display:block}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.maps-chip{background:var(--gs);border:1px solid #BBF7D0;border-radius:var(--r12);padding:10px 12px;display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:5px;text-decoration:none}
+.maps-chip-text b{display:block;font-size:12px;color:var(--gm)}
+.maps-chip-text span{font-size:10px;color:var(--g400)}
+.chosen-del-chip{background:var(--gs);border:1px solid #BBF7D0;border-radius:var(--r50);padding:6px 12px;font-size:12px;color:var(--gm);display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-weight:500}
+.btn-lanjut{width:100%;background:var(--gd);color:#fff;border:none;padding:14px;border-radius:var(--r50);font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.btn-lanjut-gold{width:100%;background:var(--gold);color:#fff;border:none;padding:14px;border-radius:var(--r50);font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.pay-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:800;display:flex;align-items:flex-end;justify-content:center}
+.pay-overlay.hidden{display:none}
+.pay-sheet{background:var(--w);border-radius:24px 24px 0 0;width:100%;max-width:430px;padding:20px;max-height:88vh;overflow-y:auto;animation:su .3s cubic-bezier(.32,1,.5,1)}
+.pay-opt{border:1.5px solid var(--g200);border-radius:var(--r16);padding:14px;margin-bottom:10px;cursor:pointer;display:flex;align-items:flex-start;gap:12px}
+.pay-opt.sel{border-color:var(--gl);background:var(--gs)}
+.pay-opt.sel-gold{border-color:var(--gold);background:var(--gold-light)}
+.pay-opt-ic{width:40px;height:40px;border-radius:var(--r12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pic-t{background:#DCFCE7}.pic-b{background:var(--blue-light)}.pic-q{background:#FEF3C7}
+.pay-opt-info{flex:1}
+.pay-opt-info h4{font-size:13px;font-weight:700;margin-bottom:3px}
+.pay-opt-info p{font-size:11px;color:var(--g400);line-height:1.5}
+.pay-det{font-size:11px;background:var(--g50);border-radius:6px;padding:6px 8px;margin-top:6px;line-height:1.7}
+.pay-radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--g200);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.pay-opt.sel .pay-radio{border-color:var(--gl);background:var(--gl)}
+.pay-opt.sel-gold .pay-radio{border-color:var(--gold);background:var(--gold)}
+.qris-img-wrap2{display:none;text-align:center;margin-top:8px}
+.qris-img2{max-width:120px;border-radius:8px}
+.btn-wa-final{width:100%;background:#22C55E;color:#fff;border:none;padding:14px;border-radius:var(--r50);font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.btn-wa-gold{width:100%;background:var(--gold);color:#fff;border:none;padding:14px;border-radius:var(--r50);font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.btn-back-sheet{width:100%;background:var(--g100);color:var(--g600);border:none;padding:12px;border-radius:var(--r50);font-size:13px;cursor:pointer;margin-top:8px;font-family:var(--font)}
+.sticky-cart{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:398px;padding:10px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-radius:var(--r16);border:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;z-index:85;box-shadow:var(--s3)}
+.sticky-cart.hidden{display:none}
+.cart-left{display:flex;align-items:center;gap:8px}
+.cart-ic-wrap{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.cart-ic-wrap.green{background:var(--gd)}.cart-ic-wrap.gold{background:var(--gold)}
+.cart-ic-wrap i{color:#fff;font-size:15px}
+.cart-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:var(--orange);border-radius:50%;font-size:9px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center}
+.cart-info-t .cnt{font-size:11px;color:var(--g400)}
+.cart-info-t .tot{font-size:14px;font-weight:700}
+.cart-act-btn{border:none;padding:10px 18px;border-radius:var(--r50);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);display:flex;align-items:center;gap:5px}
+.cart-act-btn.green{background:var(--gd);color:#fff}.cart-act-btn.gold{background:var(--gold);color:#fff}
+.bottom-nav{background:var(--w);border-top:1px solid var(--g200);padding:8px 0 14px;display:flex;justify-content:space-around;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:80}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 10px;border-radius:var(--r12)}
+.bn-item.active i,.bn-item.active span{color:var(--gm)}
+.bn-item.b2b-nav.active i,.bn-item.b2b-nav.active span{color:var(--gold)}
+.bn-item i{font-size:20px;color:var(--g400)}
+.bn-item span{font-size:10px;font-weight:600;color:var(--g400)}
+.admin-drawer{position:fixed;inset:0;z-index:700;display:flex;align-items:flex-end;justify-content:center}
+.admin-drawer.hidden{display:none}
+.admin-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.admin-sheet{position:relative;background:var(--w);border-radius:24px 24px 0 0;width:100%;max-width:430px;max-height:90vh;overflow-y:auto;animation:su .3s cubic-bezier(.32,1,.5,1)}
+.a-tabs{display:flex;border-bottom:1px solid var(--g200);padding:0 16px;background:var(--w);position:sticky;top:0;z-index:2;overflow-x:auto;scrollbar-width:none}
+.a-tabs::-webkit-scrollbar{display:none}
+.a-tab{padding:11px 12px;font-size:11px;font-weight:700;color:var(--g400);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.a-tab.active{color:var(--gm);border-bottom-color:var(--gm)}
+.a-pane{display:none;padding:14px}
+.a-pane.active{display:block}
+.a-sec{background:var(--g50);border-radius:var(--r12);padding:12px;margin-bottom:10px}
+.a-sec-t{font-size:12px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.prod-row2{display:flex;align-items:center;gap:10px;background:var(--w);border-radius:var(--r12);padding:10px;margin-bottom:7px;box-shadow:var(--s1)}
+.ib2{width:28px;height:28px;border-radius:8px;border:1px solid var(--g200);background:var(--w);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.swatch2{width:24px;height:24px;border-radius:6px;cursor:pointer;border:2px solid transparent}
+.swatch2.active{border-color:var(--g900)}
+.color-row2{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.ord-wrap{overflow-x:auto}
+.ord-wrap table{width:100%;border-collapse:collapse;font-size:11px}
+.ord-wrap th{background:var(--g100);padding:7px 8px;text-align:left;font-weight:700;font-size:10px;color:var(--g400);white-space:nowrap}
+.ord-wrap td{padding:7px 8px;border-bottom:1px solid var(--g200);vertical-align:top}
+.btn-dl2{background:var(--blue);color:#fff;border:none;padding:8px 12px;border-radius:var(--r50);font-size:11px;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:var(--font)}
+.qris-up-box{border:1.5px dashed var(--g200);border-radius:var(--r12);padding:14px;text-align:center;cursor:pointer}
+.login-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:1000}
+.login-overlay.hidden{display:none}
+.login-sheet{background:var(--w);border-radius:24px 24px 0 0;width:100%;max-width:430px;padding:24px;animation:su .3s cubic-bezier(.32,1,.5,1)}
+.sec-spacer{height:130px}
+@media(min-width:430px){body{box-shadow:0 0 40px rgba(0,0,0,.15)}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"><i class="ti ti-circle-check"></i><span id="toast-msg">OK</span></div>
+<div class="login-overlay hidden" id="login-overlay">
+  <div class="login-sheet">
+    <div class="sheet-handle"></div>
+    <div style="font-size:16px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px"><i class="ti ti-lock" style="color:var(--gm)"></i> Login Admin</div>
+    <p style="font-size:12px;color:var(--g400);margin-bottom:12px">Masukkan password untuk akses panel admin</p>
+    <span class="fl">Password</span>
+    <input type="password" id="login-pw" class="input-field" placeholder="••••••••" style="margin-top:4px" onkeydown="if(event.key==='Enter')doLogin()"/>
+    <p id="login-err" style="font-size:11px;color:#DC2626;margin-top:5px;display:none">Password salah.</p>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn-gray" onclick="closeLogin()">Batal</button><button class="btn-green" onclick="doLogin()"><i class="ti ti-login"></i> Masuk</button></div>
+  </div>
+</div>
+<div class="pay-overlay hidden" id="pay-overlay">
+  <div class="pay-sheet">
+    <div class="sheet-handle"></div>
+    <div style="font-size:17px;font-weight:700;margin-bottom:3px">💳 Cara Pembayaran</div>
+    <p style="font-size:12px;color:var(--g400);margin-bottom:14px" id="sheet-total-txt">Total: Rp 0</p>
+
+    <!-- COD -->
+    <div class="pay-opt" id="po-cod" onclick="selPay('COD')">
+      <div class="pay-opt-ic pic-t"><i class="ti ti-cash" style="color:#166534;font-size:18px"></i></div>
+      <div class="pay-opt-info"><h4>Bayar Tunai (COD)</h4><p>Bayar langsung saat sayuran tiba di rumah.</p><div class="pay-det"><i class="ti ti-circle-check" style="color:#166534;font-size:11px;vertical-align:-1px"></i> Tersedia area Palu</div></div>
+      <div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div>
+    </div>
+
+    <!-- TRANSFER BANK -->
+    <div style="font-size:11px;font-weight:700;color:var(--g400);letter-spacing:1px;text-transform:uppercase;margin:10px 0 6px">Transfer Bank</div>
+    <div class="pay-opt" id="po-bri" onclick="selPay('Transfer BRI')">
+      <div class="pay-opt-ic" style="background:#E8F4FD"><span style="font-size:18px;font-weight:800;color:#1A4FA0">BRI</span></div>
+      <div class="pay-opt-info"><h4>Transfer Bank BRI</h4><p>Kirim bukti transfer via WhatsApp setelah bayar.</p><div class="pay-det"><b>No. Rek:</b> 1234 5678 9012 345<br><b>a.n. Sayuran Nusantara</b></div></div>
+      <div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div>
+    </div>
+    <div class="pay-opt" id="po-bca" onclick="selPay('Transfer BCA')">
+      <div class="pay-opt-ic" style="background:#E3F0FF"><span style="font-size:15px;font-weight:800;color:#003DA5">BCA</span></div>
+      <div class="pay-opt-info"><h4>Transfer Bank BCA</h4><p>Kirim bukti transfer via WhatsApp setelah bayar.</p><div class="pay-det"><b>No. Rek:</b> 0987 6543 21<br><b>a.n. Sayuran Nusantara</b></div></div>
+      <div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div>
+    </div>
+    <div class="pay-opt" id="po-mandiri" onclick="selPay('Transfer Mandiri')">
+      <div class="pay-opt-ic" style="background:#FFF3E0"><span style="font-size:12px;font-weight:800;color:#E8620D">MDR</span></div>
+      <div class="pay-opt-info"><h4>Transfer Bank Mandiri</h4><p>Kirim bukti transfer via WhatsApp setelah bayar.</p><div class="pay-det"><b>No. Rek:</b> 1122 3344 5566 77<br><b>a.n. Sayuran Nusantara</b></div></div>
+      <div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div>
+    </div>
+
+    <!-- DOMPET DIGITAL -->
+    <div style="font-size:11px;font-weight:700;color:var(--g400);letter-spacing:1px;text-transform:uppercase;margin:10px 0 6px">Dompet Digital & QRIS</div>
+
+    <!-- QRIS -->
+    <div class="pay-opt" id="po-qris" onclick="selPay('QRIS')">
+      <div class="pay-opt-ic" style="background:#FEF3C7"><i class="ti ti-qrcode" style="color:#92400E;font-size:20px"></i></div>
+      <div class="pay-opt-info">
+        <h4>QRIS</h4>
+        <p>Scan QR Code — semua e-wallet & mobile banking bisa scan.</p>
+        <div class="qris-img-wrap2" id="qris-sw" style="text-align:center;margin-top:8px"><img id="qris-si" src="" style="max-width:130px;border-radius:10px;border:1px solid var(--g200)" alt="QRIS"/><p style="font-size:10px;color:var(--g400);margin-top:4px">Scan dengan aplikasi apapun</p></div>
+        <div id="qris-ni" class="pay-det" style="margin-top:6px"><i class="ti ti-info-circle" style="font-size:11px;vertical-align:-1px"></i> Upload QRIS Anda di panel admin agar bisa di-scan langsung</div>
+      </div>
+      <div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div>
+    </div>
+
+    <!-- GOPAY -->
+    <div class="pay-opt" id="po-gopay" onclick="selPay('GoPay')">
+      <div class="pay-opt-ic" style="background:#E8F5E9"><span style="font-size:13px;font-weight:800;color:#00AA13">Go<span style="color:#00880F">Pay</span></span></div>
+      <div class="pay-opt-info">
+        <h4>GoPay</h4>
+        <p>Transfer ke nomor GoPay kami, kirim bukti via WA.</p>
+        <div class="pay-det"><i class="ti ti-device-mobile" style="font-size:11px;vertical-align:-1px"></i> <b>No. GoPay:</b> 0821-9121-7779<br><b>a.n. Sayuran Nusantara</b></div>
+      </div>
+      <div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div>
+    </div>
+
+    <!-- OVO -->
+    <div class="pay-opt" id="po-ovo" onclick="selPay('OVO')">
+      <div class="pay-opt-ic" style="background:#F3E5FF"><span style="font-size:14px;font-weight:800;color:#4C3093">OVO</span></div>
+      <div class="pay-opt-info">
+        <h4>OVO</h4>
+        <p>Transfer ke nomor OVO kami, kirim bukti via WA.</p>
+        <div class="pay-det"><i class="ti ti-device-mobile" style="font-size:11px;vertical-align:-1px"></i> <b>No. OVO:</b> 0821-9121-7779<br><b>a.n. Sayuran Nusantara</b></div>
+      </div>
+      <div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div>
+    </div>
+
+    <!-- DANA -->
+    <div class="pay-opt" id="po-dana" onclick="selPay('DANA')">
+      <div class="pay-opt-ic" style="background:#E3F2FF"><span style="font-size:13px;font-weight:800;color:#118EEA">DANA</span></div>
+      <div class="pay-opt-info">
+        <h4>DANA</h4>
+        <p>Transfer ke akun DANA kami, kirim bukti via WA.</p>
+        <div class="pay-det"><i class="ti ti-device-mobile" style="font-size:11px;vertical-align:-1px"></i> <b>No. DANA:</b> 0821-9121-7779<br><b>a.n. Sayuran Nusantara</b></div>
+      </div>
+      <div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div>
+    </div>
+
+    <!-- SHOPEEPAY -->
+    <div class="pay-opt" id="po-shopee" onclick="selPay('ShopeePay')">
+      <div class="pay-opt-ic" style="background:#FFF0EA"><span style="font-size:11px;font-weight:800;color:#EE4D2D">SPay</span></div>
+      <div class="pay-opt-info">
+        <h4>ShopeePay</h4>
+        <p>Transfer ke ShopeePay kami, kirim bukti via WA.</p>
+        <div class="pay-det"><i class="ti ti-device-mobile" style="font-size:11px;vertical-align:-1px"></i> <b>No. ShopeePay:</b> 0821-9121-7779<br><b>a.n. Sayuran Nusantara</b></div>
+      </div>
+      <div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div>
+    </div>
+
+    <button class="btn-wa-final" onclick="doSendWA(false)"><i class="ti ti-brand-whatsapp" style="font-size:18px"></i> Kirim Pesanan via WhatsApp</button>
+    <button class="btn-back-sheet" onclick="closePay()">← Kembali edit pesanan</button>
+  </div>
+</div>
+<div class="pay-overlay hidden" id="pay-overlay-b2b">
+  <div class="pay-sheet">
+    <div class="sheet-handle"></div>
+    <div style="font-size:17px;font-weight:700;margin-bottom:3px">🏢 Pembayaran Bisnis</div>
+    <p style="font-size:12px;color:var(--g400);margin-bottom:16px" id="b2b-sheet-total-txt">Total: Rp 0</p>
+    <div class="pay-opt" id="b2b-po-cod" onclick="selB2BPay('COD')"><div class="pay-opt-ic pic-t"><i class="ti ti-cash" style="color:#166534;font-size:18px"></i></div><div class="pay-opt-info"><h4>Bayar Tunai (COD)</h4><p>Bayar saat pengiriman tiba di lokasi bisnis.</p></div><div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div></div>
+    <div class="pay-opt" id="b2b-po-bri" onclick="selB2BPay('Transfer BRI')"><div class="pay-opt-ic pic-b"><i class="ti ti-building-bank" style="color:var(--blue);font-size:18px"></i></div><div class="pay-opt-info"><h4>Transfer BRI</h4><p>Transfer DP atau full, konfirmasi via WA.</p><div class="pay-det"><b>BRI</b> – 1234 5678 9012 345<br>a.n. <b>Sayuran Nusantara</b></div></div><div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div></div>
+    <div class="pay-opt" id="b2b-po-tempo" onclick="selB2BPay('Tempo/Invoice')"><div class="pay-opt-ic" style="background:#FEF3C7"><i class="ti ti-file-invoice" style="color:var(--gold);font-size:18px"></i></div><div class="pay-opt-info"><h4>Tempo / Invoice (30 hari)</h4><p>Khusus pelanggan bisnis terdaftar.</p><div class="pay-det"><i class="ti ti-info-circle" style="color:var(--gold);font-size:11px;vertical-align:-1px"></i> Hubungi kami untuk aktivasi</div></div><div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div></div>
+    <div class="pay-opt" id="b2b-po-qris" onclick="selB2BPay('QRIS/e-wallet')"><div class="pay-opt-ic pic-q"><i class="ti ti-qrcode" style="color:#92400E;font-size:18px"></i></div><div class="pay-opt-info"><h4>QRIS / e-wallet</h4><p>GoPay, OVO, Dana, ShopeePay.</p></div><div class="pay-radio"><i class="ti ti-check" style="font-size:10px;color:#fff"></i></div></div>
+    <button class="btn-wa-gold" onclick="doSendWA(true)"><i class="ti ti-brand-whatsapp" style="font-size:18px"></i> Kirim Order Bisnis via WhatsApp</button>
+    <button class="btn-back-sheet" onclick="closeB2BPay()">← Kembali</button>
+  </div>
+</div>
+<div class="modal-overlay hidden" id="prod-modal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:12px" id="prod-modal-title">Tambah produk</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><span class="fl">Emoji</span><input type="text" id="m-emoji" maxlength="2" class="input-field" style="font-size:20px;text-align:center;margin-top:3px"/></div><div><span class="fl">Nama *</span><input type="text" id="m-name" class="input-field" placeholder="Kangkung" style="margin-top:3px"/></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:9px"><div><span class="fl">Berat</span><input type="text" id="m-weight" class="input-field" placeholder="300g" style="margin-top:3px"/></div><div><span class="fl">Harga retail</span><input type="number" id="m-price" class="input-field" placeholder="8000" style="margin-top:3px"/></div><div><span class="fl">Harga B2B</span><input type="number" id="m-b2bprice" class="input-field" placeholder="6000" style="margin-top:3px"/></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px"><div><span class="fl">Stok</span><input type="number" id="m-stock" class="input-field" placeholder="20" style="margin-top:3px"/></div><div><span class="fl">Min. B2B (pcs)</span><input type="number" id="m-minb2b" class="input-field" placeholder="10" style="margin-top:3px"/></div></div>
+    <div style="margin-top:9px"><span class="fl">Status</span><select id="m-status" class="input-field" style="margin-top:3px"><option value="ok">Tersedia</option><option value="low">Hampir habis</option><option value="empty">Stok habis</option></select></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn-gray" onclick="closePM()">Batal</button><button class="btn-green" onclick="saveProd()"><i class="ti ti-check"></i> Simpan</button></div>
+  </div>
+</div>
+<div class="modal-overlay hidden" id="ad-modal2">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:12px">Kelola Iklan</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><span class="fl">Emoji</span><input type="text" id="am-emoji" maxlength="2" class="input-field" style="font-size:20px;text-align:center;margin-top:3px" value="🏪"/></div><div><span class="fl">Nama usaha *</span><input type="text" id="am-name" class="input-field" placeholder="Toko Maju" style="margin-top:3px"/></div></div>
+    <div style="margin-top:9px"><span class="fl">Tagline</span><input type="text" id="am-desc" class="input-field" placeholder="Promo spesial!" style="margin-top:3px"/></div>
+    <div style="margin-top:9px"><span class="fl">Link (opsional)</span><input type="text" id="am-link" class="input-field" placeholder="https://..." style="margin-top:3px"/></div>
+    <div style="margin-top:9px"><span class="fl">Warna latar</span><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px" id="ad-cr2"><div class="swatch2 active" style="background:linear-gradient(135deg,#134E25,#166534)" data-bg="linear-gradient(135deg,#134E25,#166534)" onclick="pickAB2(this)"></div><div class="swatch2" style="background:linear-gradient(135deg,#1E3A5F,#1D4ED8)" data-bg="linear-gradient(135deg,#1E3A5F,#1D4ED8)" onclick="pickAB2(this)"></div><div class="swatch2" style="background:linear-gradient(135deg,#7C2D12,#EA580C)" data-bg="linear-gradient(135deg,#7C2D12,#EA580C)" onclick="pickAB2(this)"></div><div class="swatch2" style="background:linear-gradient(135deg,#4C1D95,#7C3AED)" data-bg="linear-gradient(135deg,#4C1D95,#7C3AED)" onclick="pickAB2(this)"></div><div class="swatch2" style="background:linear-gradient(135deg,#1A202C,#2D3748)" data-bg="linear-gradient(135deg,#1A202C,#2D3748)" onclick="pickAB2(this)"></div></div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn-gray" onclick="closeAdModal()">Batal</button><button class="btn-green" onclick="saveAd2()"><i class="ti ti-check"></i> Simpan</button></div>
+  </div>
+</div>
+<div class="admin-drawer hidden" id="admin-drawer">
+  <div class="admin-backdrop" onclick="closeAdmin()"></div>
+  <div class="admin-sheet">
+    <div style="padding:16px 16px 0;display:flex;align-items:center;justify-content:space-between"><div style="font-size:15px;font-weight:700">⚙ Panel Admin SATUR</div><button onclick="closeAdmin()" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--g400)"><i class="ti ti-x"></i></button></div>
+    <div class="a-tabs"><div class="a-tab active" id="at-prod" onclick="showATab('prod')">Produk</div><div class="a-tab" id="at-ship" onclick="showATab('ship')">Kirim</div><div class="a-tab" id="at-ads" onclick="showATab('ads')">Iklan</div><div class="a-tab" id="at-design" onclick="showATab('design')">Desain</div><div class="a-tab" id="at-orders" onclick="showATab('orders')">Pesanan</div><div class="a-tab" id="at-b2b" onclick="showATab('b2b')">B2B</div></div>
+    <div class="a-pane active" id="ap-prod"><div id="a-prod-list"></div><button class="btn-green" style="width:100%;justify-content:center;border-radius:var(--r50);padding:11px" onclick="openAddProd()"><i class="ti ti-plus"></i> Tambah produk</button></div>
+    <div class="a-pane" id="ap-ship"><div id="a-ship-list"></div></div>
+    <div class="a-pane" id="ap-ads"><div id="a-ad-list"></div><button class="btn-green" style="width:100%;justify-content:center;border-radius:var(--r50);padding:11px;margin-top:8px" onclick="openAddAd()"><i class="ti ti-plus"></i> Tambah iklan</button></div>
+    <div class="a-pane" id="ap-design">
+      <div class="a-sec"><div class="a-sec-t"><i class="ti ti-qrcode" style="color:var(--gm)"></i> Upload QRIS</div><div id="qris-prev-wrap" style="display:none;text-align:center;margin-bottom:8px"><img id="qris-prev" src="" style="max-width:100px;border-radius:8px"/><br><button onclick="removeQris()" style="font-size:11px;color:#DC2626;background:none;border:none;cursor:pointer;margin-top:4px">Hapus</button></div><div class="qris-up-box" onclick="document.getElementById('qris-input').click()"><i class="ti ti-upload" style="font-size:20px;color:var(--g400)"></i><p style="font-size:11px;color:var(--g400);margin-top:5px">Upload QRIS (JPG/PNG maks 2MB)</p></div><input type="file" id="qris-input" accept="image/*" style="display:none" onchange="uploadQris(this)"/></div>
+      <div class="a-sec"><div class="a-sec-t"><i class="ti ti-palette" style="color:var(--gm)"></i> Warna tema</div><div class="color-row2" id="hero-sw"></div></div>
+      <div class="a-sec"><div class="a-sec-t"><i class="ti ti-text-size" style="color:var(--gm)"></i> Teks</div><span class="fl">Tagline</span><input type="text" id="ed-tag" class="input-field" value="Segar. Bersih. Berkualitas." style="margin-top:3px"/><span class="fl" style="margin-top:8px;display:block">Deskripsi</span><textarea id="ed-desc" class="input-field" style="margin-top:3px;min-height:55px;resize:vertical">Sayuran segar langsung dari kebun.</textarea><button class="btn-green" style="margin-top:10px;border-radius:var(--r50);padding:10px 16px" onclick="applyDesign()"><i class="ti ti-check"></i> Terapkan</button></div>
+      <div class="a-sec"><div class="a-sec-t"><i class="ti ti-phone" style="color:var(--gm)"></i> Kontak</div><span class="fl">WhatsApp</span><input type="tel" id="ed-wa" class="input-field" value="6282191217779" style="margin-top:3px"/><span class="fl" style="margin-top:7px;display:block">Instagram</span><input type="text" id="ed-ig" class="input-field" value="@sayurnusantara" style="margin-top:3px"/><span class="fl" style="margin-top:7px;display:block">Alamat</span><input type="text" id="ed-addr" class="input-field" value="Palu, Sulawesi Tengah" style="margin-top:3px"/><button class="btn-green" style="margin-top:10px;border-radius:var(--r50);padding:10px 16px" onclick="applyContact()"><i class="ti ti-check"></i> Simpan</button></div>
+      <div class="a-sec"><div class="a-sec-t"><i class="ti ti-lock" style="color:var(--gm)"></i> Password</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="fl">Baru</span><input type="password" id="new-pw" class="input-field" placeholder="••••••" style="margin-top:3px"/></div><div><span class="fl">Konfirmasi</span><input type="password" id="conf-pw" class="input-field" placeholder="••••••" style="margin-top:3px"/></div></div><button class="btn-green" style="margin-top:10px;border-radius:var(--r50);padding:10px 16px" onclick="changePw()"><i class="ti ti-check"></i> Simpan</button></div>
+      <button class="btn-gray" style="width:100%;border-radius:var(--r50);margin-top:8px;padding:12px;display:flex;align-items:center;justify-content:center;gap:6px" onclick="logout()"><i class="ti ti-logout"></i> Keluar</button>
+    </div>
+    <div class="a-pane" id="ap-orders"><div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap"><input type="text" id="ord-search" class="input-field" placeholder="Cari nama/pesanan..." style="flex:1;min-width:120px;font-size:12px" oninput="renderOrdAdmin()"/><button class="btn-dl2" onclick="downloadExcel()"><i class="ti ti-file-spreadsheet"></i> Excel</button></div><div class="ord-wrap" id="ord-wrap"></div></div>
+    <div class="a-pane" id="ap-b2b"><div class="a-sec"><div class="a-sec-t"><i class="ti ti-building-store" style="color:var(--gold)"></i> Diskon per segmen bisnis</div><div id="seg-disc-editor"></div></div><div class="a-sec"><div class="a-sec-t"><i class="ti ti-clipboard-list" style="color:var(--gold)"></i> Pesanan B2B</div><div class="ord-wrap" id="b2b-ord-wrap"></div></div></div>
+  </div>
+</div>
+<div class="status-bar"><span class="status-time" id="status-time">09.41</span><div class="status-icons"><i class="ti ti-wifi"></i><i class="ti ti-signal-4g"></i><i class="ti ti-battery-3"></i></div></div>
+<div class="top-nav">
+  <div class="nav-row"><span class="nav-logo" onclick="logoClick()">SATUR</span><div class="nav-actions"><button class="nav-icon-btn" onclick="goToForm()"><i class="ti ti-shopping-cart"></i><span class="cart-dot" id="cart-dot"></span></button><button class="nav-icon-btn"><i class="ti ti-bell"></i></button></div></div>
+  <div class="search-bar"><i class="ti ti-search"></i><input type="text" placeholder="Cari sayuran segar..."/></div>
+</div>
+<div class="page-tabs"><div class="ptab active" id="ptab-home" onclick="showPage('home')">🏠 Beranda</div><div class="ptab" id="ptab-retail" onclick="showPage('retail')">🛒 Belanja</div><div class="ptab" id="ptab-b2b" onclick="showPage('b2b')">🏢 Bisnis</div><div class="ptab" id="ptab-promo" onclick="showPage('promo')">🎁 Promo</div></div>
+<div class="page active" id="page-home">
+  <div class="hero-wrap"><div class="hero-card"><div class="hero-inner" id="sf-hero" style="background:linear-gradient(135deg,#0E3D22,#166534,#15803D)"><div class="hbc hbc1"></div><div class="hbc hbc2"></div><div class="hero-text"><div class="hero-eye">Sayuran Nusantara</div><div class="hero-h">Segar dari<br><span>kebun ke</span> meja</div><div class="hero-sub" id="sf-tagline">Segar. Bersih. Berkualitas.</div><button class="hero-cta" onclick="showPage('retail')"><i class="ti ti-basket"></i> Pesan Sekarang</button></div><div class="hero-emoji">🥦</div></div></div></div>
+  <div class="b2b-banner" onclick="showPage('b2b')"><div class="b2b-inner"><div><div class="b2b-badge">✨ KHUSUS BISNIS</div><div class="b2b-title">Paket Restoran & UMKM</div><div class="b2b-sub">Harga grosir, pengiriman terjadwal,<br>& invoice bulanan tersedia</div></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><div style="display:flex;gap:4px"><span style="font-size:18px">🍽️</span><span style="font-size:18px">🏨</span></div><div style="display:flex;gap:4px"><span style="font-size:18px">🥢</span><span style="font-size:18px">🏪</span></div><i class="ti ti-chevron-right" style="color:var(--gold);font-size:20px;margin-top:6px"></i></div></div></div>
+  <div class="sec-pad"><div class="sec-label">Pilih waktu antar</div><div class="del-pills" id="del-pills-home"></div></div>
+  <div class="sec-pad" style="margin-top:18px"><div class="sec-label">Kategori</div><div class="quick-grid"><div class="qi" onclick="showPage('retail')"><div class="qi-icon" style="background:linear-gradient(135deg,#DCFCE7,#BBF7D0)">🥬</div><div class="qi-lbl">Sayuran</div></div><div class="qi" onclick="showPage('retail')"><div class="qi-icon" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">🧅</div><div class="qi-lbl">Bumbu</div></div><div class="qi" onclick="showPage('b2b')"><div class="qi-icon" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">🏨</div><div class="qi-lbl">Hotel</div></div><div class="qi" onclick="showPage('b2b')"><div class="qi-icon" style="background:linear-gradient(135deg,#DBEAFE,#BFDBFE)">🍽️</div><div class="qi-lbl">Restoran</div></div><div class="qi" onclick="showPage('b2b')"><div class="qi-icon" style="background:linear-gradient(135deg,#EDE9FE,#DDD6FE)">🏪</div><div class="qi-lbl">UMKM</div></div></div></div>
+  <div style="margin-top:18px"><div class="sec-header"><span class="sec-title">Promo & Mitra</span></div><div class="promo-scroll" id="promo-home"></div></div>
+  <div style="margin-top:8px"><div class="sec-header"><span class="sec-title">Produk Segar</span><span class="sec-link" onclick="showPage('retail')">Lihat semua →</span></div><div class="prod-grid" id="prod-home"></div></div>
+  <div style="margin:16px;background:var(--gd);border-radius:var(--r20);padding:18px;text-align:center"><div style="font-size:20px;margin-bottom:7px">⭐⭐⭐⭐⭐</div><p style="font-size:12px;color:#BBF7D0;font-style:italic;line-height:1.7;margin-bottom:7px">"SATUR solusi terbaik untuk dapur kami. Sayurnya segar dan pengiriman selalu tepat waktu!"</p><span style="font-size:11px;color:#86EFAC">— Chef Budi, Restoran Palu</span></div>
+  <div class="sec-spacer"></div>
+</div>
+<div class="page" id="page-retail">
+  <div class="sec-pad"><div class="sec-label">Pilih waktu antar</div><div class="del-pills" id="del-pills-retail"></div></div>
+  <div class="sec-header"><span class="sec-title">Semua Produk</span></div>
+  <div class="prod-grid" id="prod-retail"></div>
+  <div class="sec-header" style="margin-top:8px"><span class="sec-title">Form Pesanan</span></div>
+  <div class="form-card" id="retail-form">
+    <div style="font-size:15px;font-weight:700;margin-bottom:4px">Data Pengiriman</div>
+    <p style="font-size:11px;color:var(--g400);margin-bottom:12px">Isi form lalu lanjut pilih cara bayar</p>
+    <div class="cart-summary" id="cart-sum-retail"><p class="cs-empty">Belum ada produk dipilih</p></div>
+    <div class="input-group"><label class="input-label">Waktu pengantaran</label><div id="chosen-del-retail"><div style="font-size:11px;color:var(--g400);padding:4px 0">Belum dipilih</div></div></div>
+    <div class="input-row"><div class="input-group"><label class="input-label">Nama</label><input type="text" id="r-nama" class="input-field" placeholder="Ibu Sari"/></div><div class="input-group"><label class="input-label">No. HP</label><input type="tel" id="r-hp" class="input-field" placeholder="08xx"/></div></div>
+    <div class="input-group"><label class="input-label">Alamat</label><textarea id="r-alamat" class="input-field" placeholder="Jl. Veteran No. 12..." style="min-height:60px;resize:vertical"></textarea></div>
+    <div class="input-group"><label class="input-label">Lokasi Maps</label><a href="https://maps.google.com/?q=Palu" target="_blank" class="maps-chip"><i class="ti ti-map-pin" style="color:var(--gm);font-size:20px;flex-shrink:0"></i><div class="maps-chip-text"><b>Buka Google Maps</b><span>Tandai titik antar Anda</span></div><i class="ti ti-external-link" style="color:var(--gm)"></i></a></div>
+    <div class="input-group"><label class="input-label">Catatan / link Maps</label><textarea id="r-catatan" class="input-field" placeholder="Pagar besi hitam..." style="min-height:50px;resize:vertical"></textarea></div>
+    <button class="btn-lanjut" onclick="openRetailPay()"><i class="ti ti-credit-card" style="font-size:16px"></i> Lanjut — Pilih Cara Bayar</button>
+  </div>
+  <div class="sec-spacer"></div>
+</div>
+<div class="page" id="page-b2b">
+  <div class="b2b-hero">
+    <div class="b2b-hero-deco b2b-hero-d1"></div><div class="b2b-hero-deco b2b-hero-d2"></div>
+    <div class="b2b-hero-badge"><i class="ti ti-building-store" style="font-size:12px"></i> SATUR UNTUK BISNIS</div>
+    <div class="b2b-hero-title">Solusi Sayur Segar<br>untuk <span>Bisnis Anda</span></div>
+    <div class="b2b-hero-sub">Harga grosir khusus, pengiriman terjadwal harian, dan opsi pembayaran tempo untuk restoran, hotel, rumah makan, dan UMKM.</div>
+    <div class="b2b-hero-btns"><button class="btn-gold" onclick="scrollToB2BForm()"><i class="ti ti-basket"></i> Order Sekarang</button><a href="https://wa.me/6282191217779?text=Halo+SATUR!+Saya+ingin+info+paket+bisnis." target="_blank" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:12px 16px;border-radius:var(--r50);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:5px;text-decoration:none"><i class="ti ti-brand-whatsapp"></i> Konsultasi</a></div>
+  </div>
+  <div class="b2b-stats"><div class="stat-card"><div class="stat-num">50+</div><div class="stat-lbl">Mitra bisnis</div></div><div class="stat-card"><div class="stat-num" style="color:var(--gold)">20%</div><div class="stat-lbl">Hemat vs retail</div></div><div class="stat-card"><div class="stat-num">Daily</div><div class="stat-lbl">Pengiriman</div></div></div>
+  <div class="sec-header"><span class="sec-title">Keuntungan Paket Bisnis</span></div>
+  <div class="benefits-grid"><div class="benefit-card"><div class="ben-icon" style="background:var(--gold-light)"><i class="ti ti-tag" style="color:var(--gold);font-size:18px"></i></div><h4>Harga Grosir</h4><p>Diskon hingga 20% dari harga retail untuk pembelian partai.</p></div><div class="benefit-card"><div class="ben-icon" style="background:var(--gp)"><i class="ti ti-truck-delivery" style="color:var(--gm);font-size:18px"></i></div><h4>Antar Terjadwal</h4><p>Pengiriman rutin harian sesuai jadwal operasional bisnis.</p></div><div class="benefit-card"><div class="ben-icon" style="background:var(--blue-light)"><i class="ti ti-file-invoice" style="color:var(--blue);font-size:18px"></i></div><h4>Bayar Tempo</h4><p>Opsi invoice 30 hari untuk pelanggan bisnis terdaftar.</p></div><div class="benefit-card"><div class="ben-icon" style="background:#FEE2E2"><i class="ti ti-headset" style="color:#DC2626;font-size:18px"></i></div><h4>CS Prioritas</h4><p>Layanan khusus bisnis 7 hari seminggu siap membantu.</p></div></div>
+  <div class="sec-header"><span class="sec-title">Pilih Tipe Bisnis</span></div>
+  <div class="segment-grid" id="seg-grid"></div>
+  <div class="sec-header" style="margin-top:8px"><span class="sec-title">Produk & Harga Bisnis</span><span class="sec-link" id="b2b-disc-label" style="color:var(--gold)"></span></div>
+  <div class="b2b-prod-grid" id="b2b-prod-grid"></div>
+  <div class="sec-header" style="margin-top:8px"><span class="sec-title">Form Order Bisnis</span></div>
+  <div class="b2b-form-card" id="b2b-form">
+    <div style="font-size:15px;font-weight:700;margin-bottom:4px">Data Pemesanan Bisnis</div>
+    <p style="font-size:11px;color:var(--g400);margin-bottom:12px">Khusus restoran, hotel, rumah makan & UMKM</p>
+    <div class="b2b-cart-summary" id="b2b-cart-sum"><p class="cs-empty">Belum ada produk dipilih</p></div>
+    <div class="input-group"><label class="input-label">Nama PIC / pemilik</label><input type="text" id="b-pic" class="input-field" placeholder="Pak Budi"/></div>
+    <div class="input-group"><label class="input-label">Nama usaha *</label><input type="text" id="b-usaha" class="input-field" placeholder="Resto Sederhana Palu"/></div>
+    <div class="input-row"><div class="input-group"><label class="input-label">Tipe bisnis</label><select id="b-type" class="input-field"><option value="Restoran">🍽️ Restoran</option><option value="Hotel">🏨 Hotel</option><option value="Rumah Makan">🥢 Rumah Makan</option><option value="Katering">🍱 Katering</option><option value="Kafe">☕ Kafe</option><option value="UMKM Lainnya">🏪 UMKM Lainnya</option></select></div><div class="input-group"><label class="input-label">No. HP</label><input type="tel" id="b-hp" class="input-field" placeholder="08xx"/></div></div>
+    <div class="input-group"><label class="input-label">Alamat usaha</label><textarea id="b-alamat" class="input-field" placeholder="Jl. ..." style="min-height:55px;resize:vertical"></textarea></div>
+    <div class="input-group"><label class="input-label">Frekuensi pengiriman</label><select id="b-freq" class="input-field"><option value="Sekali (uji coba)">Sekali (uji coba)</option><option value="Harian">Harian</option><option value="3x seminggu">3x seminggu</option><option value="Mingguan">Mingguan</option></select></div>
+    <div class="input-group"><label class="input-label">Lokasi usaha di Maps</label><a href="https://maps.google.com/?q=Palu" target="_blank" class="maps-chip"><i class="ti ti-map-pin" style="color:var(--gm);font-size:20px;flex-shrink:0"></i><div class="maps-chip-text"><b>Buka Google Maps</b><span>Tandai lokasi usaha Anda</span></div><i class="ti ti-external-link" style="color:var(--gm)"></i></a></div>
+    <div class="input-group"><label class="input-label">Catatan / kebutuhan khusus</label><textarea id="b-catatan" class="input-field" placeholder="Misal: butuh pengiriman jam 05.00 pagi setiap hari..." style="min-height:55px;resize:vertical"></textarea></div>
+    <button class="btn-lanjut-gold" onclick="openB2BPay()"><i class="ti ti-credit-card" style="font-size:16px"></i> Lanjut — Pilih Cara Bayar</button>
+  </div>
+  <div class="sec-spacer"></div>
+</div>
+<div class="page" id="page-promo">
+  <div style="padding:16px"><div style="font-size:18px;font-weight:700;margin-bottom:4px">🎁 Promo & Mitra</div><p style="font-size:12px;color:var(--g400);margin-bottom:16px">Penawaran spesial dari SATUR dan mitra kami</p><div style="display:grid;grid-template-columns:1fr;gap:12px" id="promo-full"></div></div>
+  <div class="sec-spacer"></div>
+</div>
+<div class="sticky-cart hidden" id="sticky-cart">
+  <div class="cart-left"><div class="cart-ic-wrap green" id="cart-ic-color"><i class="ti ti-shopping-cart"></i><span class="cart-badge" id="cart-badge-num">0</span></div><div class="cart-info-t"><span class="cnt" id="cart-item-txt">0 produk</span><span class="tot" id="cart-total-txt">Rp 0</span></div></div>
+  <button class="cart-act-btn green" id="cart-act-btn" onclick="openActiveCart()"><i class="ti ti-brand-whatsapp"></i> Pesan</button>
+</div>
+<div class="bottom-nav">
+  <div class="bn-item active" id="bn-home" onclick="showPage('home')"><i class="ti ti-home"></i><span>Beranda</span></div>
+  <div class="bn-item" id="bn-retail" onclick="showPage('retail')"><i class="ti ti-basket"></i><span>Belanja</span></div>
+  <div class="bn-item b2b-nav" id="bn-b2b" onclick="showPage('b2b')"><i class="ti ti-building-store"></i><span>Bisnis</span></div>
+  <div class="bn-item" id="bn-promo" onclick="showPage('promo')"><i class="ti ti-speakerphone"></i><span>Promo</span></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const PW_KEY='satur_pw4',ORD_KEY='satur_ord4';
+let adminPw=localStorage.getItem(PW_KEY)||'satur2024';
+let isAdmin=false,logoTaps=0,logoTimer=null;
+let orders=JSON.parse(localStorage.getItem(ORD_KEY)||'[]');
+let cart={},b2bCart={},selDel=null,selPayMode=null,selB2BPayMode=null,editId2=null,editAdId=null,curPage='home',selSeg=null,adBg2='linear-gradient(135deg,#134E25,#166534)';
+const HERO_C=[{h:'#0E3D22'},{h:'#1a365d'},{h:'#3B0764'},{h:'#1A202C'},{h:'#7C2D12'},{h:'#134E4A'}];
+const fmt=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const today=()=>{const d=new Date();return d.getDate().toString().padStart(2,'0')+'/'+(d.getMonth()+1).toString().padStart(2,'0')+'/'+d.getFullYear()+' '+d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');};
+function updateTime(){const d=new Date();const el=document.getElementById('status-time');if(el)el.textContent=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');}
+setInterval(updateTime,60000);updateTime();
+let S={wa:'6282191217779',ig:'@sayurnusantara',addr:'Palu, Sulawesi Tengah',tagline:'Segar. Bersih. Berkualitas.',heroBg:'linear-gradient(135deg,#0E3D22,#166534,#15803D)',accentPrice:'#166534',qrisImg:null,
+products:[{id:1,emoji:'🥦',name:'Brokoli segar',weight:'250g',price:12000,b2bPrice:9500,minB2b:10,stock:30,status:'ok'},{id:2,emoji:'🥕',name:'Wortel pilihan',weight:'500g',price:9000,b2bPrice:7000,minB2b:10,stock:50,status:'ok'},{id:3,emoji:'🥬',name:'Sawi hijau',weight:'300g',price:7000,b2bPrice:5500,minB2b:15,stock:8,status:'low'},{id:4,emoji:'🍅',name:'Tomat merah',weight:'500g',price:10000,b2bPrice:8000,minB2b:10,stock:40,status:'ok'},{id:5,emoji:'🧅',name:'Bawang merah',weight:'250g',price:8000,b2bPrice:6200,minB2b:20,stock:25,status:'ok'},{id:6,emoji:'🌶️',name:'Cabai merah',weight:'200g',price:11000,b2bPrice:8500,minB2b:20,stock:0,status:'empty'}],
+delivery:[{id:0,icon:'⚡',name:'Instan',desc:'±30–60 mnt',cost:5000},{id:1,icon:'🕐',name:'1 Jam',desc:'1 jam lagi',cost:4000},{id:2,icon:'🕒',name:'3 Jam',desc:'3 jam lagi',cost:3000},{id:3,icon:'🌅',name:'Besok',desc:'06.00–09.00',cost:2000}],
+segments:[{id:0,emoji:'🍽️',name:'Restoran',desc:'Fine dining & casual restaurant',disc:15,bg:'linear-gradient(135deg,#134E25,#166534)'},{id:1,emoji:'🏨',name:'Hotel',desc:'Hotel & penginapan berbintang',disc:18,bg:'linear-gradient(135deg,#1E3A5F,#1D4ED8)'},{id:2,emoji:'🥢',name:'Rumah Makan',desc:'Warung & rumah makan lokal',disc:12,bg:'linear-gradient(135deg,#7C2D12,#EA580C)'},{id:3,emoji:'🏪',name:'UMKM',desc:'Katering, kafe & usaha lainnya',disc:10,bg:'linear-gradient(135deg,#4C1D95,#7C3AED)'}],
+ads:[{id:1,emoji:'🎁',name:'Promo SATUR',desc:'Beli 3 kemasan, gratis ongkir hari ini!',link:'',bg:'linear-gradient(135deg,#134E25,#166534)'},{id:2,emoji:'🍽️',name:'Dapur Sehat',desc:'Catering harian sehat & lezat di Palu.',link:'',bg:'linear-gradient(135deg,#1E3A5F,#1D4ED8)'},{id:3,emoji:'🛒',name:'Toko Bu Ani',desc:'Bumbu dapur & rempah lengkap murah.',link:'',bg:'linear-gradient(135deg,#7C2D12,#EA580C)'}],
+nextId:7,nextAdId:4};
+function showPage(p){curPage=p;['home','retail','b2b','promo'].forEach(x=>{document.getElementById('page-'+x).classList.toggle('active',x===p);document.getElementById('ptab-'+x).classList.toggle('active',x===p);const bn=document.getElementById('bn-'+x);if(bn)bn.classList.toggle('active',x===p);});window.scrollTo({top:0,behavior:'smooth'});}
+function goToForm(){curPage==='b2b'?scrollToB2BForm():showPage('retail');}
+function scrollToB2BForm(){document.getElementById('b2b-form').scrollIntoView({behavior:'smooth',block:'start'});}
+function logoClick(){logoTaps++;clearTimeout(logoTimer);if(logoTaps>=5){logoTaps=0;if(!isAdmin)openLogin();else showToast('Sudah login.');}else logoTimer=setTimeout(()=>logoTaps=0,2000);}
+function openLogin(){document.getElementById('login-overlay').classList.remove('hidden');setTimeout(()=>document.getElementById('login-pw').focus(),100);}
+function closeLogin(){document.getElementById('login-overlay').classList.add('hidden');document.getElementById('login-pw').value='';document.getElementById('login-err').style.display='none';}
+function doLogin(){if(document.getElementById('login-pw').value===adminPw){isAdmin=true;closeLogin();openAdmin();showToast('Login berhasil!');}else document.getElementById('login-err').style.display='block';}
+function logout(){isAdmin=false;closeAdmin();showToast('Keluar dari admin.');}
+function changePw(){const n=document.getElementById('new-pw').value,c=document.getElementById('conf-pw').value;if(!n){alert('Isi password baru.');return;}if(n!==c){alert('Tidak cocok.');return;}adminPw=n;localStorage.setItem(PW_KEY,n);document.getElementById('new-pw').value='';document.getElementById('conf-pw').value='';showToast('Password diubah!');}
+function openAdmin(){renderAdminAll();document.getElementById('admin-drawer').classList.remove('hidden');}
+function closeAdmin(){document.getElementById('admin-drawer').classList.add('hidden');}
+function showATab(t){['prod','ship','ads','design','orders','b2b'].forEach(x=>{document.getElementById('at-'+x).classList.toggle('active',x===t);document.getElementById('ap-'+x).classList.toggle('active',x===t);});if(t==='orders')renderOrdAdmin();if(t==='b2b')renderB2BAdmin();}
+function renderAdminAll(){renderAProd();renderAShip();renderAAds();renderASwatches();renderSegDiscEditor();}
+function renderAProd(){document.getElementById('a-prod-list').innerHTML=S.products.map(p=>`<div class="prod-row2"><div style="font-size:20px;flex-shrink:0">${p.emoji}</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700">${p.name}</div><div style="font-size:10px;color:var(--g400)">${p.weight} · Retail:${fmt(p.price)} · B2B:${fmt(p.b2bPrice||0)} · Min:${p.minB2b||0}pcs</div></div><div style="display:flex;gap:5px;flex-shrink:0"><button class="ib2" onclick="openEditProd(${p.id})"><i class="ti ti-edit" style="font-size:12px"></i></button><button class="ib2" onclick="delProd(${p.id})"><i class="ti ti-trash" style="font-size:12px;color:#DC2626"></i></button></div></div>`).join('');}
+function renderAShip(){document.getElementById('a-ship-list').innerHTML=S.delivery.map(d=>`<div style="display:flex;align-items:center;gap:8px;background:var(--w);border-radius:var(--r12);padding:9px;margin-bottom:7px;box-shadow:var(--s1)"><span style="font-size:18px">${d.icon}</span><div style="flex:1"><div style="font-size:12px;font-weight:700">${d.name}</div><div style="font-size:10px;color:var(--g400)">${d.desc}</div></div><div style="display:flex;align-items:center;gap:4px"><span style="font-size:10px;color:var(--g400)">Rp</span><input type="number" value="${d.cost}" min="0" step="500" style="width:68px;font-size:12px;text-align:right;border:1px solid var(--g200);border-radius:6px;padding:4px 5px" onchange="S.delivery[${d.id}].cost=parseInt(this.value)||0;renderAllDelivery();updateRetailCart();"/></div></div>`).join('');}
+function renderAAds(){document.getElementById('a-ad-list').innerHTML=S.ads.map(a=>`<div style="display:flex;align-items:center;gap:8px;background:var(--w);border-radius:var(--r12);padding:9px;margin-bottom:7px;box-shadow:var(--s1)"><div style="font-size:18px;flex-shrink:0">${a.emoji}</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700">${a.name}</div><div style="font-size:10px;color:var(--g400)">${a.desc}</div></div><div style="display:flex;gap:5px;flex-shrink:0"><button class="ib2" onclick="openEditAd(${a.id})"><i class="ti ti-edit" style="font-size:12px"></i></button><button class="ib2" onclick="delAd(${a.id})"><i class="ti ti-trash" style="font-size:12px;color:#DC2626"></i></button></div></div>`).join('');}
+function renderASwatches(){document.getElementById('hero-sw').innerHTML=HERO_C.map(c=>`<div class="swatch2" style="background:${c.h}" onclick="S.heroBg='${c.h}';document.getElementById('sf-hero').style.background='${c.h}';showToast('Warna diubah!');"></div>`).join('');}
+function renderSegDiscEditor(){document.getElementById('seg-disc-editor').innerHTML=S.segments.map((s,i)=>`<div style="display:flex;align-items:center;gap:8px;background:var(--w);border-radius:var(--r12);padding:9px;margin-bottom:7px;box-shadow:var(--s1)"><span style="font-size:18px">${s.emoji}</span><div style="flex:1"><div style="font-size:12px;font-weight:700">${s.name}</div></div><div style="display:flex;align-items:center;gap:4px"><input type="number" value="${s.disc}" min="0" max="50" style="width:55px;font-size:12px;text-align:center;border:1px solid var(--g200);border-radius:6px;padding:4px" onchange="S.segments[${i}].disc=parseInt(this.value)||0;renderB2BProds();"/><span style="font-size:11px;color:var(--g400)">%</span></div></div>`).join('');}
+function renderB2BAdmin(){document.getElementById('b2b-ord-wrap').innerHTML=orders.filter(o=>o.b2b).length?`<table><thead><tr><th>#</th><th>Tgl</th><th>Usaha</th><th>Total</th><th>Status</th></tr></thead><tbody>${orders.filter(o=>o.b2b).map(o=>{const idx=orders.indexOf(o);return`<tr><td style="font-size:10px;font-weight:700">${o.no}</td><td style="font-size:10px">${o.tanggal}</td><td style="font-size:11px">${o.usaha||o.nama}</td><td style="font-size:11px;font-weight:700;color:var(--gold)">${fmt(o.total)}</td><td><select style="font-size:10px;border-radius:4px;border:1px solid var(--g200);padding:2px 4px" onchange="upStatus(${idx},this.value)"><option ${o.status==='Baru'?'selected':''}>Baru</option><option ${o.status==='Diproses'?'selected':''}>Diproses</option><option ${o.status==='Selesai'?'selected':''}>Selesai</option></select></td></tr>`;}).join('')}</tbody></table>`:'<p style="font-size:12px;color:var(--g400);text-align:center;padding:12px">Belum ada pesanan B2B.</p>';}
+function applyDesign(){S.tagline=document.getElementById('ed-tag').value;document.getElementById('sf-tagline').textContent=S.tagline;showToast('Diterapkan!');}
+function applyContact(){S.wa=document.getElementById('ed-wa').value.replace(/\D/g,'');S.ig=document.getElementById('ed-ig').value;S.addr=document.getElementById('ed-addr').value;showToast('Disimpan!');}
+function uploadQris(input){const f=input.files[0];if(!f)return;if(f.size>2097152){alert('Maks 2MB.');return;}const r=new FileReader();r.onload=e=>{S.qrisImg=e.target.result;document.getElementById('qris-prev').src=S.qrisImg;document.getElementById('qris-prev-wrap').style.display='block';showToast('QRIS diupload!');};r.readAsDataURL(f);}
+function removeQris(){S.qrisImg=null;document.getElementById('qris-prev-wrap').style.display='none';document.getElementById('qris-input').value='';showToast('Dihapus.');}
+function openAddProd(){editId2=null;document.getElementById('prod-modal-title').textContent='Tambah produk';['m-name','m-weight','m-price','m-b2bprice','m-stock','m-minb2b'].forEach(id=>document.getElementById(id).value='');document.getElementById('m-emoji').value='🥬';document.getElementById('m-status').value='ok';document.getElementById('prod-modal').classList.remove('hidden');}
+function openEditProd(id){const p=S.products.find(x=>x.id===id);if(!p)return;editId2=id;document.getElementById('prod-modal-title').textContent='Edit produk';document.getElementById('m-emoji').value=p.emoji;document.getElementById('m-name').value=p.name;document.getElementById('m-weight').value=p.weight;document.getElementById('m-price').value=p.price;document.getElementById('m-b2bprice').value=p.b2bPrice||0;document.getElementById('m-stock').value=p.stock;document.getElementById('m-minb2b').value=p.minB2b||0;document.getElementById('m-status').value=p.status;document.getElementById('prod-modal').classList.remove('hidden');}
+function saveProd(){const name=document.getElementById('m-name').value.trim();if(!name){alert('Nama wajib.');return;}const d={emoji:document.getElementById('m-emoji').value||'🥬',name,weight:document.getElementById('m-weight').value||'—',price:parseInt(document.getElementById('m-price').value)||0,b2bPrice:parseInt(document.getElementById('m-b2bprice').value)||0,minB2b:parseInt(document.getElementById('m-minb2b').value)||0,stock:parseInt(document.getElementById('m-stock').value)||0,status:document.getElementById('m-status').value};if(editId2){const i=S.products.findIndex(x=>x.id===editId2);S.products[i]={...d,id:editId2};}else S.products.push({...d,id:S.nextId++});closePM();renderAdminAll();renderAllProds();showToast(editId2?'Diperbarui!':'Ditambahkan!');}
+function delProd(id){if(!confirm('Hapus?'))return;S.products=S.products.filter(x=>x.id!==id);delete cart[id];delete b2bCart[id];renderAdminAll();renderAllProds();showToast('Dihapus.');}
+function closePM(){document.getElementById('prod-modal').classList.add('hidden');}
+function pickAB2(el){document.querySelectorAll('#ad-cr2 .swatch2').forEach(s=>s.classList.remove('active'));el.classList.add('active');adBg2=el.dataset.bg;}
+function openAddAd(){editAdId=null;['am-name','am-desc','am-link'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});const ae=document.getElementById('am-emoji');if(ae)ae.value='🏪';adBg2='linear-gradient(135deg,#134E25,#166534)';document.querySelectorAll('#ad-cr2 .swatch2').forEach((s,i)=>s.classList.toggle('active',i===0));document.getElementById('ad-modal2').classList.remove('hidden');}
+function openEditAd(id){const a=S.ads.find(x=>x.id===id);if(!a)return;editAdId=id;document.getElementById('am-emoji').value=a.emoji;document.getElementById('am-name').value=a.name;document.getElementById('am-desc').value=a.desc;document.getElementById('am-link').value=a.link||'';adBg2=a.bg;document.getElementById('ad-modal2').classList.remove('hidden');}
+function saveAd2(){const name=document.getElementById('am-name').value.trim();if(!name){alert('Nama wajib.');return;}const d={emoji:document.getElementById('am-emoji').value||'🏪',name,desc:document.getElementById('am-desc').value,link:document.getElementById('am-link').value,bg:adBg2};if(editAdId){const i=S.ads.findIndex(x=>x.id===editAdId);S.ads[i]={...d,id:editAdId};}else S.ads.push({...d,id:S.nextAdId++});closeAdModal();renderAAds();renderAllAds();showToast(editAdId?'Diperbarui!':'Ditambahkan!');}
+function delAd(id){if(!confirm('Hapus?'))return;S.ads=S.ads.filter(x=>x.id!==id);renderAAds();renderAllAds();showToast('Dihapus.');}
+function closeAdModal(){const m=document.getElementById('ad-modal2');if(m)m.classList.add('hidden');}
+function renderAllDelivery(){renderDelPills('del-pills-home');renderDelPills('del-pills-retail');}
+function renderDelPills(id){const el=document.getElementById(id);if(!el)return;el.innerHTML=S.delivery.map((d,i)=>`<div class="del-pill ${selDel===i?'active':''}" onclick="pickDel(${i})"><div class="dpchk"><i class="ti ti-check" style="font-size:8px;color:#fff"></i></div><div class="dpi">${d.icon}</div><div class="dpn">${d.name}</div><div class="dpc">${d.cost>0?'+'+fmt(d.cost):'Gratis'}</div></div>`).join('');}
+function renderAllProds(){renderProds('prod-home',3);renderProds('prod-retail');renderB2BProds();}
+function renderProds(id,limit){const el=document.getElementById(id);if(!el)return;let prods=S.products;if(limit)prods=prods.slice(0,limit);const colors=['ptg','pto','ptg','pto','ptg','pto'];el.innerHTML=prods.map((p,idx)=>{const q=cart[p.id]||0,dis=p.status==='empty';const stk=p.status==='ok'?`<span class="stk-pill sp-ok">Stok ${p.stock}</span>`:p.status==='low'?`<span class="stk-pill sp-low">Sisa ${p.stock}</span>`:`<span class="stk-pill sp-mt">Habis</span>`;return `<div class="prod-card ${q>0?'in-cart':''}" style="${dis?'opacity:.55':''}"><div class="prod-thumb ${colors[idx%colors.length]}">${p.emoji}${stk}</div><div class="prod-body"><div class="prod-name">${p.name}</div><div class="prod-weight">${p.weight}/kemasan</div><div class="prod-bottom"><span class="prod-price" style="color:${S.accentPrice}">${fmt(p.price)}</span><div class="qty-row" style="${dis?'opacity:.4;pointer-events:none':''}"><button class="qb" onclick="chgQ(${p.id},-1)" ${q===0?'disabled':''}>−</button><span class="qn">${q}</span><button class="qb ${q===0?'plus-act':''}" onclick="chgQ(${p.id},1)" ${dis?'disabled':''}>+</button></div></div></div></div>`;}).join('');}
+function renderB2BProds(){const el=document.getElementById('b2b-prod-grid');if(!el)return;const discPct=selSeg!==null?S.segments[selSeg].disc:10;const lbl=document.getElementById('b2b-disc-label');if(lbl)lbl.textContent=selSeg!==null?`Diskon ${discPct}% aktif`:'Pilih tipe bisnis';el.innerHTML=S.products.map(p=>{const q=b2bCart[p.id]||0,dis=p.status==='empty';const b2bp=p.b2bPrice||(Math.round(p.price*(1-discPct/100)/500)*500);const discShow=Math.round((1-b2bp/p.price)*100);const stk=p.status==='ok'?`<span class="stk-pill sp-ok" style="position:static;margin-left:4px">Stok ${p.stock}</span>`:p.status==='low'?`<span class="stk-pill sp-low" style="position:static;margin-left:4px">Sisa ${p.stock}</span>`:`<span class="stk-pill sp-mt" style="position:static;margin-left:4px">Habis</span>`;return `<div class="b2b-prod-card ${q>0?'in-cart':''}" style="${dis?'opacity:.55':''}"><div class="bpc-emoji">${p.emoji}</div><div class="bpc-info"><div class="bpc-name">${p.name}${stk}</div><div class="bpc-weight">${p.weight}/kemasan · Min. ${p.minB2b||10} pcs</div><div class="bpc-prices"><span class="bpc-price-retail">${fmt(p.price)}</span><span class="bpc-price-b2b">${fmt(b2bp)}</span><span class="bpc-discount">-${discShow}%</span></div><div class="bpc-qty" style="${dis?'opacity:.4;pointer-events:none':''}"><button class="bqb" onclick="chgB2BQ(${p.id},-1)" ${q===0?'disabled':''}>−</button><span class="bqn">${q}</span><button class="bqb ${q===0?'bplus':''}" onclick="chgB2BQ(${p.id},1)" ${dis?'disabled':''}>+</button></div>${q>0?`<div class="b2b-min-note">Total: ${fmt(b2bp*q)}</div>`:''}</div></div>`;}).join('');}
+function renderSegs(){document.getElementById('seg-grid').innerHTML=S.segments.map((s,i)=>`<div class="seg-card ${selSeg===i?'active':''}" onclick="pickSeg(${i})"><div class="seg-head" style="background:${s.bg}"><span class="seg-emoji">${s.emoji}</span><span class="seg-badge">Diskon ${s.disc}%</span></div><div class="seg-body"><div class="seg-name">${s.name}</div><div class="seg-desc">${s.desc}</div><div class="seg-disc"><i class="ti ti-tag" style="font-size:11px;vertical-align:-1px"></i> Hemat hingga ${s.disc}%</div></div></div>`).join('');}
+function pickSeg(i){selSeg=i;renderSegs();renderB2BProds();document.getElementById('b-type').value=S.segments[i].name;showToast('Tipe '+S.segments[i].name+' dipilih!');}
+function renderAllAds(){renderAds('promo-home');renderPromoFull();}
+function renderAds(id){const el=document.getElementById(id);if(!el)return;el.innerHTML=S.ads.map(a=>`<div class="promo-card" onclick="${a.link?`window.open('${a.link}','_blank')`:''}"><div class="pc-img" style="background:${a.bg}"><span class="pc-badge">Promo</span><span style="font-size:30px">${a.emoji}</span></div><div class="pc-body"><div class="pc-title">${a.name}</div><div class="pc-sub">${a.desc}</div></div></div>`).join('');}
+function renderPromoFull(){const el=document.getElementById('promo-full');if(!el)return;el.innerHTML=S.ads.map(a=>`<div class="promo-card" style="min-width:unset" onclick="${a.link?`window.open('${a.link}','_blank')`:''}"><div class="pc-img" style="background:${a.bg};height:110px"><span class="pc-badge">Promo</span><span style="font-size:36px">${a.emoji}</span></div><div class="pc-body"><div class="pc-title" style="font-size:14px">${a.name}</div><div class="pc-sub">${a.desc}</div>${a.link?`<div style="font-size:11px;color:var(--gm);margin-top:5px;font-weight:600">Kunjungi →</div>`:''}</div></div>`).join('');}
+function chgQ(id,delta){const p=S.products.find(x=>x.id===id);if(!p||p.status==='empty')return;cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];renderProds('prod-home',3);renderProds('prod-retail');updateRetailCart();if(delta>0&&(cart[id]||0)===1)setTimeout(()=>document.getElementById('retail-form').scrollIntoView({behavior:'smooth',block:'start'}),300);}
+function chgB2BQ(id,delta){const p=S.products.find(x=>x.id===id);if(!p||p.status==='empty')return;b2bCart[id]=Math.max(0,(b2bCart[id]||0)+delta);if(!b2bCart[id])delete b2bCart[id];renderB2BProds();updateB2BCart();}
+function calcSub(){let s=0;Object.keys(cart).forEach(id=>{const p=S.products.find(x=>x.id==id);if(p)s+=p.price*(cart[id]||0);});return s;}
+function calcB2BSub(){const discPct=selSeg!==null?S.segments[selSeg].disc:10;let s=0;Object.keys(b2bCart).forEach(id=>{const p=S.products.find(x=>x.id==id);if(p){const b2bp=p.b2bPrice||(Math.round(p.price*(1-discPct/100)/500)*500);s+=b2bp*(b2bCart[id]||0);}});return s;}
+function updateRetailCart(){const ids=Object.keys(cart).filter(id=>cart[id]>0);const sumEl=document.getElementById('cart-sum-retail');let sub=0,cnt=0,rows='';ids.forEach(id=>{const p=S.products.find(x=>x.id==id);if(!p)return;const s=p.price*cart[id];sub+=s;cnt+=cart[id];rows+=`<div class="cs-row"><span>${p.name} x${cart[id]}</span><span style="font-weight:700;color:var(--gm)">${fmt(s)}</span></div>`;});const sc=selDel!==null?S.delivery[selDel].cost:0,grand=sub+sc;if(!rows){sumEl.innerHTML='<p class="cs-empty">Belum ada produk</p>';if(curPage!=='b2b')updateStickyCart(0,0,false);}else{let h=rows;if(sc>0)h+=`<div class="cs-ship"><span>Ongkir (${S.delivery[selDel].name})</span><span>${fmt(sc)}</span></div>`;h+=`<div class="cs-total"><span>Total</span><span>${fmt(grand)}</span></div>`;sumEl.innerHTML=h;if(curPage!=='b2b')updateStickyCart(cnt,grand,false);}}
+function updateB2BCart(){const ids=Object.keys(b2bCart).filter(id=>b2bCart[id]>0);const sumEl=document.getElementById('b2b-cart-sum');const discPct=selSeg!==null?S.segments[selSeg].disc:10;let sub=0,cnt=0,rows='';ids.forEach(id=>{const p=S.products.find(x=>x.id==id);if(!p)return;const b2bp=p.b2bPrice||(Math.round(p.price*(1-discPct/100)/500)*500);const s=b2bp*b2bCart[id];sub+=s;cnt+=b2bCart[id];rows+=`<div class="b2b-cs-row"><span>${p.name} x${b2bCart[id]}</span><span style="font-weight:700;color:var(--gold)">${fmt(s)}</span></div>`;});if(!rows){sumEl.innerHTML='<p class="cs-empty">Belum ada produk</p>';if(curPage==='b2b')updateStickyCart(0,0,true);}else{rows+=`<div class="b2b-cs-total"><span>Total</span><span>${fmt(sub)}</span></div>`;sumEl.innerHTML=rows;if(curPage==='b2b')updateStickyCart(cnt,sub,true);}}
+function updateStickyCart(cnt,total,isB2B){const sc=document.getElementById('sticky-cart'),ic=document.getElementById('cart-ic-color'),btn=document.getElementById('cart-act-btn'),dot=document.getElementById('cart-dot');if(!cnt){sc.classList.add('hidden');dot.style.display='none';return;}sc.classList.remove('hidden');dot.style.display='block';document.getElementById('cart-badge-num').textContent=cnt;document.getElementById('cart-item-txt').textContent=cnt+' produk';document.getElementById('cart-total-txt').textContent=fmt(total);if(isB2B){ic.className='cart-ic-wrap gold';btn.className='cart-act-btn gold';}else{ic.className='cart-ic-wrap green';btn.className='cart-act-btn green';}}
+function openActiveCart(){curPage==='b2b'?openB2BPay():openRetailPay();}
+function pickDel(i){selDel=i;renderAllDelivery();updateChosenDel();updateRetailCart();}
+function updateChosenDel(){const el=document.getElementById('chosen-del-retail');if(!el)return;if(selDel===null){el.innerHTML='<div style="font-size:11px;color:var(--g400);padding:4px 0">Belum dipilih</div>';return;}const d=S.delivery[selDel];el.innerHTML=`<div class="chosen-del-chip">${d.icon}<span><b>${d.name}</b> — ${d.desc}${d.cost>0?' (+'+fmt(d.cost)+')':''}</span></div>`;}
+function openRetailPay(){if(!Object.keys(cart).filter(id=>cart[id]>0).length){alert('Pilih minimal satu produk.');return;}if(selDel===null){alert('Pilih waktu pengantaran.');return;}const nama=document.getElementById('r-nama').value.trim(),alamat=document.getElementById('r-alamat').value.trim();if(!nama||!alamat){alert('Isi nama dan alamat.');return;}const sc=S.delivery[selDel].cost,grand=calcSub()+sc;document.getElementById('sheet-total-txt').textContent='Total: '+fmt(grand)+(sc>0?' (+ ongkir '+fmt(sc)+')':'');if(S.qrisImg){document.getElementById('qris-si').src=S.qrisImg;document.getElementById('qris-sw').style.display='block';document.getElementById('qris-ni').style.display='none';}else{document.getElementById('qris-sw').style.display='none';document.getElementById('qris-ni').style.display='block';}selPayMode=null;['po-cod','po-bri','po-bca','po-mandiri','po-qris','po-gopay','po-ovo','po-dana','po-shopee'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('sel');});document.getElementById('pay-overlay').classList.remove('hidden');}
+function closePay(){document.getElementById('pay-overlay').classList.add('hidden');}
+function selPay(m){selPayMode=m;['po-cod','po-bri','po-bca','po-mandiri','po-qris','po-gopay','po-ovo','po-dana','po-shopee'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('sel');});const mp={'COD':'po-cod','Transfer BRI':'po-bri','Transfer BCA':'po-bca','Transfer Mandiri':'po-mandiri','QRIS':'po-qris','GoPay':'po-gopay','OVO':'po-ovo','DANA':'po-dana','ShopeePay':'po-shopee'};if(mp[m])document.getElementById(mp[m]).classList.add('sel');}
+function openB2BPay(){if(!Object.keys(b2bCart).filter(id=>b2bCart[id]>0).length){alert('Pilih minimal satu produk bisnis.');return;}const usaha=document.getElementById('b-usaha').value.trim(),alamat=document.getElementById('b-alamat').value.trim();if(!usaha||!alamat){alert('Isi nama usaha dan alamat.');return;}const grand=calcB2BSub();document.getElementById('b2b-sheet-total-txt').textContent='Total: '+fmt(grand)+' (harga grosir)';selB2BPayMode=null;['b2b-po-cod','b2b-po-bri','b2b-po-tempo','b2b-po-qris'].forEach(id=>document.getElementById(id).classList.remove('sel','sel-gold'));document.getElementById('pay-overlay-b2b').classList.remove('hidden');}
+function closeB2BPay(){document.getElementById('pay-overlay-b2b').classList.add('hidden');}
+function selB2BPay(m){selB2BPayMode=m;const mp={'COD':'b2b-po-cod','Transfer BRI':'b2b-po-bri','Tempo/Invoice':'b2b-po-tempo','QRIS/e-wallet':'b2b-po-qris'};['b2b-po-cod','b2b-po-bri','b2b-po-tempo','b2b-po-qris'].forEach(id=>document.getElementById(id).classList.remove('sel','sel-gold'));const el=document.getElementById(mp[m]);if(el)el.classList.add(m==='Tempo/Invoice'?'sel-gold':'sel');}
+function doSendWA(isB2B){
+  if(isB2B){
+    if(!selB2BPayMode){alert('Pilih cara pembayaran.');return;}
+    const pic=document.getElementById('b-pic').value.trim(),usaha=document.getElementById('b-usaha').value.trim(),type=document.getElementById('b-type').value,hp=document.getElementById('b-hp').value.trim(),alamat=document.getElementById('b-alamat').value.trim(),freq=document.getElementById('b-freq').value,catatan=document.getElementById('b-catatan').value.trim();
+    const discPct=selSeg!==null?S.segments[selSeg].disc:10;
+    const ids=Object.keys(b2bCart).filter(id=>b2bCart[id]>0);
+    let sub=0,baris='',prodArr=[];
+    ids.forEach(id=>{const p=S.products.find(x=>x.id==id);if(!p)return;const b2bp=p.b2bPrice||(Math.round(p.price*(1-discPct/100)/500)*500);const s=b2bp*b2bCart[id];sub+=s;baris+=`  - ${p.name} x ${b2bCart[id]} pcs = ${fmt(s)} (B2B: ${fmt(b2bp)}/pcs)\n`;prodArr.push(`${p.name} x${b2bCart[id]}`);});
+    const no='B2B-'+Date.now().toString().slice(-6);
+    orders.unshift({no,tanggal:today(),nama:pic,usaha,hp,produk:prodArr.join(', '),pengiriman:freq,subtotal:sub,ongkir:0,total:sub,bayar:selB2BPayMode,alamat,catatan,status:'Baru',b2b:true});
+    localStorage.setItem(ORD_KEY,JSON.stringify(orders));
+    let pesan=`Halo SATUR! Saya ingin order sayur untuk bisnis. 🏢\n\nNo. Order: ${no}\nNama PIC: ${pic}\nNama Usaha: ${usaha}\nTipe Bisnis: ${type}\n`;
+    if(hp)pesan+=`No. HP: ${hp}\n`;
+    pesan+=`Segmen: ${selSeg!==null?S.segments[selSeg].name:'—'} (diskon ${discPct}%)\n\nProduk:\n${baris}Total: ${fmt(sub)}\nFrekuensi: ${freq}\nCara bayar: ${selB2BPayMode}\nAlamat: ${alamat}\n`;
+    if(catatan)pesan+=`Catatan: ${catatan}\n`;
+    pesan+=`\nMohon dikonfirmasi. Terima kasih! 🙏`;
+    closeB2BPay();
+    window.open(`https://wa.me/${S.wa}?text=${encodeURIComponent(pesan)}`,'_blank');
+  }else{
+    if(!selPayMode){alert('Pilih cara pembayaran.');return;}
+    const nama=document.getElementById('r-nama').value.trim(),hp=document.getElementById('r-hp').value.trim(),alamat=document.getElementById('r-alamat').value.trim(),catatan=document.getElementById('r-catatan').value.trim();
+    const ids=Object.keys(cart).filter(id=>cart[id]>0);
+    let sub=0,baris='',prodArr=[];
+    ids.forEach(id=>{const p=S.products.find(x=>x.id==id);if(!p)return;const s=p.price*cart[id];sub+=s;baris+=`  - ${p.name} x ${cart[id]} = ${fmt(s)}\n`;prodArr.push(`${p.name} x${cart[id]}`);});
+    const d=S.delivery[selDel],ship=d.cost,grand=sub+ship;
+    const no='ORD-'+Date.now().toString().slice(-6);
+    orders.unshift({no,tanggal:today(),nama,hp,produk:prodArr.join(', '),pengiriman:d.name,subtotal:sub,ongkir:ship,total:grand,bayar:selPayMode,alamat,catatan,status:'Baru',b2b:false});
+    localStorage.setItem(ORD_KEY,JSON.stringify(orders));
+    let pesan=`Halo SATUR! Saya ingin pesan sayuran. 🌿\n\nNo: ${no}\nNama: ${nama}\n`;
+    if(hp)pesan+=`HP: ${hp}\n`;
+    pesan+=`\nProduk:\n${baris}Subtotal: ${fmt(sub)}\n`;
+    if(ship>0)pesan+=`Ongkir (${d.name}): ${fmt(ship)}\n`;
+    pesan+=`Total: ${fmt(grand)}\nAntar: ${d.name}\nBayar: ${selPayMode}\nAlamat: ${alamat}\n`;
+    if(catatan)pesan+=`Catatan: ${catatan}\n`;
+    pesan+=`\nTerima kasih! 🙏`;
+    closePay();
+    window.open(`https://wa.me/${S.wa}?text=${encodeURIComponent(pesan)}`,'_blank');
+  }
+}
+function renderOrdAdmin(){const s=(document.getElementById('ord-search').value||'').toLowerCase();const f=orders.filter(o=>!s||(o.nama.toLowerCase().includes(s)||o.produk.toLowerCase().includes(s)||o.no.toLowerCase().includes(s)));const el=document.getElementById('ord-wrap');if(!f.length){el.innerHTML='<p style="font-size:12px;color:var(--g400);text-align:center;padding:12px">Belum ada pesanan.</p>';return;}el.innerHTML=`<table><thead><tr><th>#</th><th>Tgl</th><th>Nama</th><th>Total</th><th>Tipe</th><th>Status</th></tr></thead><tbody>${f.map(o=>{const idx=orders.indexOf(o);return `<tr><td style="font-size:10px;font-weight:700">${o.no}</td><td style="font-size:10px;white-space:nowrap">${o.tanggal}</td><td style="font-size:11px">${o.nama}</td><td style="font-size:11px;font-weight:700;color:${o.b2b?'var(--gold)':'var(--gm)'}">${fmt(o.total)}</td><td><span style="font-size:9px;padding:2px 6px;border-radius:20px;background:${o.b2b?'var(--gold-light)':'var(--gp)'};color:${o.b2b?'var(--gold)':'var(--gm)'};font-weight:700">${o.b2b?'B2B':'Retail'}</span></td><td><select style="font-size:10px;border-radius:4px;border:1px solid var(--g200);padding:2px 3px" onchange="upStatus(${idx},this.value)"><option ${o.status==='Baru'?'selected':''}>Baru</option><option ${o.status==='Diproses'?'selected':''}>Diproses</option><option ${o.status==='Selesai'?'selected':''}>Selesai</option></select></td></tr>`;}).join('')}</tbody></table>`;}
+function upStatus(idx,val){orders[idx].status=val;localStorage.setItem(ORD_KEY,JSON.stringify(orders));showToast('Diperbarui!');}
+function downloadExcel(){if(!orders.length){alert('Belum ada pesanan.');return;}const rows=orders.map((o,i)=>({'No':i+1,'No. Pesanan':o.no,'Tanggal':o.tanggal,'Tipe':o.b2b?'B2B':'Retail','Nama':o.nama,'Usaha':o.usaha||'—','No. HP':o.hp||'—','Pesanan':o.produk,'Pengiriman':o.pengiriman,'Subtotal (Rp)':o.subtotal,'Ongkir (Rp)':o.ongkir,'Total (Rp)':o.total,'Cara Bayar':o.bayar,'Alamat':o.alamat,'Catatan':o.catatan||'—','Status':o.status}));const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,'Pesanan',ws);const d=new Date();XLSX.writeFile(wb,`SATUR_${d.getDate()}${d.getMonth()+1}${d.getFullYear()}.xlsx`);showToast('Excel diunduh!');}
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toast-msg').textContent=msg;t.style.display='flex';setTimeout(()=>t.style.display='none',2200);}
+renderAllDelivery();renderAllProds();renderSegs();renderAllAds();updateRetailCart();updateB2BCart();updateChosenDel();
+</script>
+</body>
+</html>
